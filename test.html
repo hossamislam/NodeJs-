@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="header">hello JS</h1>
+    <button onclick="hello()"   >click</button>
+    <hr>
+    <button id="btn1">click1</button>
+    <button id="btn2">click2</button>
+    <button id="btn3">click3</button>
+</body>
+<script>
+let head=document.getElementById("header");
+function hello(){
+    head.innerHTML="hello world"
+    head.style.color="red"  
+}
+let btn=document.getElementsByTagName("button");
+for(let i=0;i<btn.length;i++){
+    btn[i].addEventListener("dblclick",()=>{
+        console.log("you click : " +btn[i].innerHTML    );
+    })
+
+}
+
+    setTimeout(() => {
+        console.log("hello from promise");
+        
+    }, 3000);
+let hossam=true;
+
+let newPromise=new Promise((res,req)=>{
+    if(hossam){
+        res("hossam is True")
+    }
+    else{
+        req("hossam is False")
+    }
+}
+
+
+).then((msg)=>{
+    console.log(msg);
+}).catch((msg)=>{
+    console.log(msg);
+})
+
+
+        setTimeout(() => {
+        console.log("Bye from promise");
+        
+    }, 3000);
+
+
+
+
+</script>
+</html>
